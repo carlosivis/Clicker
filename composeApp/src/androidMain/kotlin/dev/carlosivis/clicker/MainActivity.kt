@@ -6,14 +6,17 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import dev.carlosivis.clicker.screens.clicker.ClickerScreen
+import dev.carlosivis.clicker.utils.theme.ClickerTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-
         setContent {
-            App()
+            ClickerTheme {
+                ClickerScreen()
+            }
         }
     }
 }
@@ -21,5 +24,7 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    App()
+    ClickerTheme {
+        ClickerScreen()
+    }
 }

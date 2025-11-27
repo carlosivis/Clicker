@@ -4,7 +4,11 @@ import ComposeApp
 
 struct ComposeView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
+        startKoin {
+                modules(allModules)
+            }
         MainViewControllerKt.MainViewController()
+
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
