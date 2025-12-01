@@ -17,6 +17,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import clicker.composeapp.generated.resources.Res
+import clicker.composeapp.generated.resources.clicker_screen_clicks_label
+import clicker.composeapp.generated.resources.clicker_screen_initial_message
+import clicker.composeapp.generated.resources.clicker_screen_reset_button
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ClickerScreen(viewModel: ClickerViewModel = viewModel()) {
@@ -40,7 +45,7 @@ fun ClickerScreen(viewModel: ClickerViewModel = viewModel()) {
         ) {
 
             Text(
-                text = "Clique em qualquer parte da tela para começar!",
+                text = stringResource(Res.string.clicker_screen_initial_message),
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium
             )
@@ -52,7 +57,7 @@ fun ClickerScreen(viewModel: ClickerViewModel = viewModel()) {
             )
 
             Text(
-                text = "Cliques",
+                text = stringResource(Res.string.clicker_screen_clicks_label),
                 fontSize = 20.sp
             )
 
@@ -70,7 +75,7 @@ fun ClickerScreen(viewModel: ClickerViewModel = viewModel()) {
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                TimeMetric.values().forEach { metric ->
+                TimeMetric.entries.forEach { metric ->
                     Button(
                         onClick = { viewModel.handleAction(ClickerViewAction.ChangeTimeMetric(metric)) },
                         enabled = !state.isRunning && metric != state.timeMetric,
@@ -83,7 +88,7 @@ fun ClickerScreen(viewModel: ClickerViewModel = viewModel()) {
 
             if (!state.isRunning && state.clickCount > 0) {
                 Button(onClick = { viewModel.handleAction(ClickerViewAction.ResetClicker) }) {
-                    Text("Resetar")
+                    Text(stringResource(Res.string.clicker_screen_reset_button))
                 }
             }
         }

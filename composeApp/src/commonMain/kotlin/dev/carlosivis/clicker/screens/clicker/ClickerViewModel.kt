@@ -39,7 +39,8 @@ class ClickerViewModel : ViewModel() {
     private fun startTimer() {
         _viewState.value = _viewState.value.copy(
             isRunning = true,
-            remainingTime = _viewState.value.timeMetric.seconds
+            remainingTime = _viewState.value.timeMetric.seconds,
+            clickCount = 0
         )
 
         viewModelScope.launch {
