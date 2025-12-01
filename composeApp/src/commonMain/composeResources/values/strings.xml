@@ -1,0 +1,5 @@
+<resources>
+    <string name="clicker_screen_initial_message">Clique em qualquer parte da tela para começar!</string>
+    <string name="clicker_screen_clicks_label">Cliques</string>
+    <string name="clicker_screen_reset_button">Resetar</string>
+</resources>
